@@ -16,6 +16,11 @@ LeadRouter.post(
   RoleMiddleware.AllowRoles("SUPER_ADMIN", "SUB_ADMIN"),
   LeadController.CreateTagController
 );
+LeadRouter.put(
+  "/tags/:tagId",
+  RoleMiddleware.AllowRoles("SUPER_ADMIN", "SUB_ADMIN"),
+  LeadController.UpdateTagController
+);
 LeadRouter.delete(
   "/tags/:tagId",
   RoleMiddleware.AllowRoles("SUPER_ADMIN", "SUB_ADMIN"),

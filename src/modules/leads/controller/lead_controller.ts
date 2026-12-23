@@ -98,6 +98,29 @@ export default class LeadController {
     }
   }
 
+  static async UpdateTagController(req: AuthenticatedRequest, res: Response) {
+    try {
+      const result = await LeadService.UpdateTagService(
+        GetParam(req, "tagId"),
+        req.body.name,
+        req.user!
+      );
+
+      return res.status(200).json({ success: true, data: result });
+    } catch (error: any) {
+      const status = error.message === "Tag not found"
+        ? 404
+        : error.message === "Tag already exists"
+          ? 409
+          : 400;
+
+      return res.status(status).json({
+        success: false,
+        message: error.message,
+      });
+    }
+  }
+
   static async DeleteTagController(req: AuthenticatedRequest, res: Response) {
     try {
       const result = await LeadService.DeleteTagService(

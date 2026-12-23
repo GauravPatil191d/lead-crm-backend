@@ -254,6 +254,26 @@ export default class LeadService {
     return LeadRepository.GetTags();
   }
 
+  static async UpdateTagService(id: string, name: string, user: CurrentUser) {
+    if (!this.IsAdmin(user.role)) throw new Error("Access denied");
+
+    const tagId = this.ValidateId(id);
+    const tagName = String(name || "").trim();
+
+    if (!tagName) throw new Error("Tag name is required");
+
+    const tag = await LeadRepository.FindTagById(tagId);
+    if (!tag) throw new Error("Tag not found");
+
+    const existing = await LeadRepository.FindTagByName(tagName);
+    if (existing && !existing._id?.equals(tagId)) {
+      throw new Error("Tag already exists");
+    }
+
+    await LeadRepository.UpdateTag(tagId, tagName);
+    return LeadRepository.FindTagById(tagId);
+  }
+
   static async DeleteTagService(id: string, user: CurrentUser) {
     if (!this.IsAdmin(user.role)) throw new Error("Access denied");
 

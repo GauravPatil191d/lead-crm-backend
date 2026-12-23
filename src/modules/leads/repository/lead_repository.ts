@@ -95,6 +95,14 @@ export default class LeadRepository {
     return collection.findOne({ _id: id });
   }
 
+  static async UpdateTag(id: ObjectId, name: string) {
+    const collection = await this.Tags();
+    return collection.updateOne(
+      { _id: id },
+      { $set: { name, updatedAt: new Date() } }
+    );
+  }
+
   static async DeleteTag(id: ObjectId) {
     const collection = await this.Tags();
     return collection.deleteOne({ _id: id });

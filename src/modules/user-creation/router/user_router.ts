@@ -15,4 +15,29 @@ NewUserRouter.post(
   UserController.CreateUserController
 );
 
+NewUserRouter.get(
+  "/get-all-users",
+  UserController.GetUsersController
+);
+
+NewUserRouter.get(
+  "/support-agents",
+  UserController.GetSupportAgentsController
+);
+
+NewUserRouter.get(
+  "/users/:userId",
+  UserController.GetUserByIdController
+);
+
+NewUserRouter.put(
+  "/users/:userId",
+  UserController.UpdateUserController
+);
+
+NewUserRouter.delete(
+  "/users/:userId",
+  UserController.DeleteUserController
+);
+
 export default NewUserRouter;
