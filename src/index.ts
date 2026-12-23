@@ -21,6 +21,7 @@ const app = express();
 const PORT = process.env.PORT || 8000;
 
 const allowedOrigins = [ 
+  "https://lead-crm-admin-nu.vercel.app",
   "http://localhost:3000",
   "http://localhost:3001",
 ];
