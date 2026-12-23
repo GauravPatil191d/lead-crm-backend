@@ -1,6 +1,6 @@
 import jwt from "jsonwebtoken";
 import bcrypt from "bcrypt";
-import { v4 as uuidv4 } from "uuid";
+import { randomUUID } from "node:crypto";
 
 import AuthEntity from "../models/auth_model.js";
 import AuthRepository from "../repository/auth_repository.js";
@@ -36,7 +36,7 @@ export default class AuthService {
       throw new Error("JWT_SECRET is not configured");
     }
 
-    const sessionId = uuidv4();
+    const sessionId = randomUUID();
 
     const token = jwt.sign(
       {
